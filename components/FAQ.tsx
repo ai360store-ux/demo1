@@ -1,141 +1,132 @@
 
 import React, { useState } from 'react';
-import { Plus, Minus, HelpCircle, MessageCircle, ShieldCheck, Clock, GraduationCap } from 'lucide-react';
+import { Plus, Minus, HelpCircle, MessageCircle, ShieldCheck, Clock, GraduationCap, Heart } from 'lucide-react';
 
 const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqCategories = [
     {
-      title: "Course & Skills",
+      title: "Learning Journey",
       icon: <GraduationCap className="text-indigo-600" size={20} />,
       items: [
         {
-          q: "What exactly will I learn in this program?",
-          a: "You'll master essential digital tools: Canva for design, social media management (Instagram/FB), basic AI tools like ChatGPT for content, and digital freelancing basics. Everything is tailored for beginners."
+          q: "I have no technical knowledge. Can I really learn this?",
+          a: "Absolutely! My training is specifically designed for beginners. If you know how to use basic WhatsApp and Instagram, you already have 50% of the skills needed. I will teach you the rest step-by-step."
         },
         {
-          q: "Do I need any prior technical experience?",
-          a: "Not at all! Most of our successful students started with zero technical knowledge. If you can use WhatsApp, you have enough starting skill to join us."
+          q: "What exact skills are we focusing on?",
+          a: "We focus on 'Digital Assets'—learning how to use tools like Canva for creative work, social media management, and modern AI tools that make work 10x faster and easier for you."
         }
       ]
     },
     {
-      title: "Trust & Safety",
-      icon: <ShieldCheck className="text-indigo-600" size={20} />,
-      items: [
-        {
-          q: "Is this program genuine and safe for women?",
-          a: "Yes, 100%. We are a community of 1,000+ women. Our environment is strictly professional, supportive, and designed to make every learner feel safe while they grow."
-        },
-        {
-          q: "Is there a joining fee involved?",
-          a: "Yes, there is a small, transparent joining fee that covers your lifetime access to the community and basic training materials. No hidden charges, ever."
-        }
-      ]
-    },
-    {
-      title: "Logistics & Time",
+      title: "Time & Flexibility",
       icon: <Clock className="text-indigo-600" size={20} />,
       items: [
         {
-          q: "How much time do I need to give daily?",
-          a: "Consistency is key. We recommend just 1-2 hours daily. You can choose your own time, making it perfect for busy homemakers and students."
+          q: "I am a busy housewife. How much time do I need?",
+          a: "Most of our successful learners give just 1-2 hours a day. The beauty of digital skills is that you can learn and work at your own pace, whenever the kids are at school or you have some quiet time."
+        }
+      ]
+    },
+    {
+      title: "Trust & Support",
+      icon: <ShieldCheck className="text-indigo-600" size={20} />,
+      items: [
+        {
+          q: "Is this safe and authentic for women?",
+          a: "Yes. This is a community by a woman, for women. We have over 1,000 active learners. Your safety and growth are my top priorities. We are a registered entity and provide genuine support."
         },
         {
-          q: "Can I do this while managing my job or studies?",
-          a: "Absolutely! Our sessions are recorded and the community is active 24/7. You can learn at your own pace without disturbing your current routine."
+          q: "Will I get help if I get stuck somewhere?",
+          a: "Always! You won't just get videos; you get access to our community group where I and other experienced learners are available to clear your doubts on WhatsApp."
         }
       ]
     }
   ];
 
-  // Flatten for index tracking
-  const allFaqs = faqCategories.flatMap(cat => cat.items);
-
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-indigo-100 to-transparent"></div>
-      
-      <div className="container mx-auto px-4 max-w-5xl">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center p-3 bg-indigo-50 rounded-2xl mb-4">
-            <HelpCircle className="text-indigo-600" size={32} />
-          </div>
-          <h2 className="text-3xl md:text-5xl font-bold text-indigo-950 mb-4 tracking-tight">Common Questions</h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Everything you need to know about starting your digital journey with us.
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left Side: Categories & Content */}
-          <div className="lg:col-span-8 space-y-8">
-            {faqCategories.map((category, catIdx) => (
-              <div key={catIdx} className="space-y-4">
-                <div className="flex items-center space-x-2 px-2">
-                  {category.icon}
-                  <h3 className="text-sm font-bold text-indigo-900 uppercase tracking-widest">{category.title}</h3>
+    <section className="py-24 bg-slate-50 relative">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <div className="flex flex-col lg:flex-row gap-16">
+          
+          <div className="lg:w-1/3">
+            <div className="sticky top-24">
+              <div className="inline-flex items-center space-x-2 text-indigo-600 font-bold uppercase tracking-wider text-sm mb-4">
+                <HelpCircle size={20} />
+                <span>Got Questions?</span>
+              </div>
+              <h2 className="text-4xl font-bold text-indigo-950 mb-6 leading-tight">Authentic Answers for Your Peace of Mind</h2>
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                I understand you might have doubts before starting something new. Here are the honest answers to what most women ask me.
+              </p>
+              
+              <div className="bg-white p-6 rounded-2xl shadow-sm border border-indigo-100">
+                <div className="flex items-center space-x-4 mb-4">
+                  <div className="bg-pink-100 p-2 rounded-full">
+                    <Heart className="text-pink-600" size={20} />
+                  </div>
+                  <span className="font-bold text-indigo-900">Personal Support</span>
                 </div>
-                <div className="space-y-3">
+                <p className="text-sm text-gray-500 mb-6 italic">
+                  "If your question isn't here, don't hesitate to reach out. I'm just a WhatsApp message away."
+                </p>
+                <a 
+                  href="https://wa.link/z95prj"
+                  className="flex items-center justify-center space-x-2 w-full bg-indigo-600 text-white py-3 rounded-xl font-bold hover:bg-indigo-700 transition-colors"
+                >
+                  <MessageCircle size={18} />
+                  <span>Ask me Directly</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:w-2/3 space-y-10">
+            {faqCategories.map((category, catIdx) => (
+              <div key={catIdx} className="animate-fadeIn" style={{ animationDelay: `${catIdx * 150}ms` }}>
+                <div className="flex items-center space-x-3 mb-6 px-4">
+                  <div className="bg-white p-2 rounded-lg shadow-sm border border-indigo-50">
+                    {category.icon}
+                  </div>
+                  <h3 className="font-bold text-indigo-900 text-lg">{category.title}</h3>
+                </div>
+                
+                <div className="space-y-4">
                   {category.items.map((item, itemIdx) => {
                     const globalIdx = faqCategories.slice(0, catIdx).reduce((acc, c) => acc + c.items.length, 0) + itemIdx;
                     const isOpen = openIndex === globalIdx;
                     
                     return (
                       <div 
-                        key={globalIdx} 
-                        className={`group transition-all duration-300 rounded-2xl border ${isOpen ? 'bg-indigo-50/50 border-indigo-200 shadow-sm' : 'bg-white border-slate-100 hover:border-indigo-100 hover:shadow-md'}`}
+                        key={globalIdx}
+                        className={`transition-all duration-300 rounded-2xl border ${isOpen ? 'bg-white border-indigo-200 shadow-lg' : 'bg-white/50 border-slate-200 hover:border-indigo-100'}`}
                       >
                         <button 
                           onClick={() => setOpenIndex(isOpen ? null : globalIdx)}
-                          className="w-full flex items-center justify-between p-5 text-left focus:outline-none"
+                          className="w-full flex items-center justify-between p-6 text-left"
                         >
-                          <span className={`font-bold transition-colors ${isOpen ? 'text-indigo-900' : 'text-slate-700 group-hover:text-indigo-600'}`}>
+                          <span className={`font-bold transition-colors ${isOpen ? 'text-indigo-900' : 'text-slate-700'}`}>
                             {item.q}
                           </span>
-                          <div className={`flex-shrink-0 ml-4 w-8 h-8 rounded-full flex items-center justify-center transition-all ${isOpen ? 'bg-indigo-600 text-white rotate-180' : 'bg-slate-50 text-slate-400 group-hover:bg-indigo-100 group-hover:text-indigo-600'}`}>
-                            {isOpen ? <Minus size={16} /> : <Plus size={16} />}
+                          <div className={`flex-shrink-0 ml-4 w-10 h-10 rounded-full flex items-center justify-center transition-all ${isOpen ? 'bg-indigo-600 text-white rotate-180' : 'bg-slate-100 text-slate-400'}`}>
+                            {isOpen ? <Minus size={18} /> : <Plus size={18} />}
                           </div>
                         </button>
-                        <div 
-                          className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
-                        >
-                          <div className="px-5 pb-6 text-gray-600 leading-relaxed border-t border-indigo-100/50 pt-4">
-                            {item.a}
+                        {isOpen && (
+                          <div className="px-6 pb-6 text-gray-600 leading-relaxed animate-fadeIn">
+                            <div className="pt-4 border-t border-slate-100">
+                              {item.a}
+                            </div>
                           </div>
-                        </div>
+                        )}
                       </div>
                     );
                   })}
                 </div>
               </div>
             ))}
-          </div>
-
-          {/* Right Side: Direct Support Card */}
-          <div className="lg:col-span-4">
-            <div className="sticky top-24 bg-gradient-to-br from-indigo-600 to-purple-700 rounded-[2rem] p-8 text-white shadow-2xl shadow-indigo-200">
-              <div className="bg-white/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 backdrop-blur-sm">
-                <MessageCircle size={28} />
-              </div>
-              <h3 className="text-2xl font-bold mb-4">Still have questions?</h3>
-              <p className="text-indigo-100 mb-8 leading-relaxed">
-                If you didn't find the answer you were looking for, message me directly. I'm here to help you get full clarity.
-              </p>
-              <a 
-                href="https://wa.link/z95prj" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full bg-white text-indigo-700 font-bold py-4 rounded-xl text-center hover:bg-indigo-50 transition-all transform hover:-translate-y-1 active:scale-95 shadow-lg"
-              >
-                Chat with Saba
-              </a>
-              <p className="mt-6 text-xs text-indigo-200/80 text-center">
-                Usually replies within 2-4 hours
-              </p>
-            </div>
           </div>
         </div>
       </div>
